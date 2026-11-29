@@ -112,6 +112,15 @@ jobs:
           cp source/katakana-app.html dist/
           cp source/nazorin-print.html dist/
           cp source/janken-app.html dist/
+          # DONOMANA-KATACHI-PUZZLE-DESIGN-PREVIEW-ALLOWLIST-1: かたちをあわせよう(「つくろう」の
+          # デザイン改善 第1段、本番repoの checkpoint 1fac02109e48279cb28512c74ab260db34bbcfcb)の
+          # User Review 用。アプリ本体と、本体が <script src> で読み込む記録の内訳表示/CSV 用の
+          # 共有モジュールの2ファイルだけを足す(後者が欠けると Preview でだけ記録まわりが壊れる)。
+          # 本体のほかの読み込み先(favicon 類・site.webmanifest・learning-records.html)は
+          # 既に上で allowlist 済み。画像・音声などの追加アセットは無い。両ファイルとも本番 main に
+          # 以前から存在するため、条件なしでコピーする。
+          cp source/katachi-awase-app.html dist/
+          cp source/assets/js/katachi-awase-record-detail.js dist/assets/js/
           cp source/app-details/hiragana-learn-detail.html dist/app-details/
           cp source/app-details/nazori-app-detail.html dist/app-details/
           cp source/app-details/sst-app-detail.html dist/app-details/
@@ -634,6 +643,8 @@ jobs:
               "katakana-app.html",
               "nazorin-print.html",
               "janken-app.html",
+              "katachi-awase-app.html",
+              "assets/js/katachi-awase-record-detail.js",
               "app-details/hiragana-learn-detail.html",
               "app-details/nazori-app-detail.html",
               "app-details/sst-app-detail.html",
