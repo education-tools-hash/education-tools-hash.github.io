@@ -566,6 +566,12 @@ jobs:
           # すべて既に上で許可リスト済みのため、追加するのはこの1本のみ。
           cp source/kimochi-board.html                   dist/
 
+          # SR-COMMON-OR-6APPS (読み上げ初期オフ6本の修正) の User Review 用: 対象6教材のうち、未許可だった1本。
+          # gaze-keyboard.html は 7119bd5(2026-10-18)より前から存在するため常時コピー。
+          # 外部 script は読み込まず(stylesheet は Google Fonts のみ)、参照するローカルファイル(/favicon* 等、
+          # /site.webmanifest)はすべて既に上で許可リスト済みのため、追加するのはこの1本のみ。
+          cp source/gaze-keyboard.html                   dist/
+
           # DONOMANA-CASHLESS-PREVIEW-ALLOWLIST-1: キャッシュレス(cashless-app、Phase 1。本番repoの
           # claude/cashless-app-research-design-zuiij8、checkpoint 8378df336c65765707628c8310f96a4533cc4c8a)の
           # User Browser Review 用の新教材4ファイル。アプリ本体・生成された詳細ページと、その詳細ページが
@@ -709,7 +715,8 @@ jobs:
               "mogura-tataki.html",
               "dotchiga-ii-app.html",
               "app-register.html",
-              "kimochi-board.html"$CASHLESS_FILES
+              "kimochi-board.html",
+              "gaze-keyboard.html"$CASHLESS_FILES
             ]
           }
           JSON
