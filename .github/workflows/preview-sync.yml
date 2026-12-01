@@ -196,6 +196,7 @@ jobs:
           # unconditionally above (both verified by reading the Wave A checkpoint source HTML).
           cp source/shiritori2.html dist/
           cp source/assets/js/shiritori2-record-detail.js dist/assets/js/
+          cp source/app-details/shiritori2-detail.html dist/app-details/
           cp source/bosai-app.html dist/
 
           # COMMON-A11Y-MATCHING-APP-STRICT-CONTAINMENT-FIX-1 User Browser Review:
@@ -699,6 +700,7 @@ jobs:
               "slideshow-sakusei.html",
               "shiritori2.html",
               "assets/js/shiritori2-record-detail.js",
+              "app-details/shiritori2-detail.html",
               "bosai-app.html",
               "matching-app.html",
               "suji-manabou.html",
