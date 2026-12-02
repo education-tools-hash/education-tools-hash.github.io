@@ -199,6 +199,10 @@ jobs:
           cp source/app-details/shiritori2-detail.html dist/app-details/
           cp source/bosai-app.html dist/
 
+          # TIMETABLE-UX-PHASE-1A User Browser Review: detail page for timetable-app.html
+          # (timetable-app.html itself is already allowlisted above).
+          cp source/app-details/timetable-app-detail.html dist/app-details/
+
           # COMMON-A11Y-MATCHING-APP-STRICT-CONTAINMENT-FIX-1 User Browser Review:
           # matching-app.html. Zero relative dependencies beyond the favicon/manifest set
           # already copied unconditionally above (verified by reading the checkpoint source
@@ -701,6 +705,7 @@ jobs:
               "shiritori2.html",
               "assets/js/shiritori2-record-detail.js",
               "app-details/shiritori2-detail.html",
+              "app-details/timetable-app-detail.html",
               "bosai-app.html",
               "matching-app.html",
               "suji-manabou.html",
