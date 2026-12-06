@@ -602,6 +602,106 @@ jobs:
           fi
           echo "CASHLESS_FILES=$CASHLESS_FILES" >> "$GITHUB_ENV"
 
+          # DONOMANA-TOP-PAGE-ALL-MATERIALS-LIST-PREVIEW-ALLOWLIST-1: トップページ「すべての教材」一覧
+          # (本番repoの claude/top-page-all-materials-list-s4fmiy、checkpoint 0f7e81c3bf031c7630368ab946e7262864227fad)の
+          # User Browser Review 用。一覧が指す詳細ページ22件と、一覧・詳細ページが参照するアイコン26件・画面イメージ26件、
+          # 詳細ページからたどれるアプリ本体5件と、その付随スクリプト1件(kurabeyou-app.html が読む assets/js/kurabeyou-record-detail.js)。
+          # 計80ファイルを下の明示リストから1本ずつ同じ相対パスへコピーする(ワイルドカード・ディレクトリ一括コピーは使わない。
+          # dist/app-details・assets/icons・assets/mockups・assets/js は冒頭の mkdir で作成済み)。
+          # 意図的に含めないもの: mitsukete-touch-app.html(文字ごとの画像が別途必要なため、今回は詳細ページだけを追加する)。
+          #
+          # 後方互換性: これらのファイルを持たない過去の source_ref でも Preview Sync が失敗しないよう、
+          # 存在するファイルだけをコピーし、コピーしたファイルだけを manifest の syncedFiles に登録する。
+          TOPPAGE_LIST_FILES=""
+          for f in \
+            app-details/bosai-app-detail.html \
+            app-details/cup_game-detail.html \
+            app-details/directions-app-detail.html \
+            app-details/dotchiga-ii-app-detail.html \
+            app-details/gaze-keyboard-detail.html \
+            app-details/junban-miyou-app-detail.html \
+            app-details/katachi-awase-app-detail.html \
+            app-details/kimochi-board-detail.html \
+            app-details/kurabeyou-app-detail.html \
+            app-details/kyou-no-kiroku-detail.html \
+            app-details/matching-app-detail.html \
+            app-details/miru-hirogaru-app-detail.html \
+            app-details/mitsukete-touch-app-detail.html \
+            app-details/mogura-tataki-detail.html \
+            app-details/ongaku-app-detail.html \
+            app-details/schedule-app-detail.html \
+            app-details/scratch-app-detail.html \
+            app-details/slideshow-sakusei-detail.html \
+            app-details/suji-manabou-detail.html \
+            app-details/time-timer-detail.html \
+            app-details/tyushi-detail.html \
+            app-details/yomikaki-app-detail.html \
+            assets/icons/bosai-app.png \
+            assets/icons/cup_game.png \
+            assets/icons/directions-app.png \
+            assets/icons/dotchiga-ii.png \
+            assets/icons/drawing-app.png \
+            assets/icons/gaze-keyboard.png \
+            assets/icons/junban-miyou-app.png \
+            assets/icons/katachi-awase-app.png \
+            assets/icons/kimochi-board.png \
+            assets/icons/kurabeyou-app.png \
+            assets/icons/kyou-no-kiroku.png \
+            assets/icons/matching-app.png \
+            assets/icons/miru-hirogaru-app.png \
+            assets/icons/mitsukete-touch-app.png \
+            assets/icons/mogura-tataki.png \
+            assets/icons/okane-app.png \
+            assets/icons/ongaku-app.png \
+            assets/icons/schedule-app.png \
+            assets/icons/scratch-app.png \
+            assets/icons/shiritori2.png \
+            assets/icons/slideshow-sakusei.png \
+            assets/icons/suji-manabou.png \
+            assets/icons/time-timer.png \
+            assets/icons/timetable-app.png \
+            assets/icons/tyushi.png \
+            assets/icons/yomikaki-app.png \
+            assets/mockups/bosai-app.png \
+            assets/mockups/cup_game.png \
+            assets/mockups/directions-app.png \
+            assets/mockups/dotchiga-ii.png \
+            assets/mockups/drawing-app.png \
+            assets/mockups/gaze-keyboard.png \
+            assets/mockups/junban-miyou-app.png \
+            assets/mockups/katachi-awase-app.png \
+            assets/mockups/kimochi-board.png \
+            assets/mockups/kurabeyou-app.png \
+            assets/mockups/kyou-no-kiroku.png \
+            assets/mockups/matching-app.png \
+            assets/mockups/miru-hirogaru-app.png \
+            assets/mockups/mitsukete-touch-app.png \
+            assets/mockups/mogura-tataki.png \
+            assets/mockups/okane-app.png \
+            assets/mockups/ongaku-app.png \
+            assets/mockups/schedule-app.png \
+            assets/mockups/scratch-app.png \
+            assets/mockups/shiritori2.png \
+            assets/mockups/slideshow-sakusei.png \
+            assets/mockups/suji-manabou.png \
+            assets/mockups/time-timer.png \
+            assets/mockups/timetable-app.png \
+            assets/mockups/tyushi.png \
+            assets/mockups/yomikaki-app.png \
+            junban-miyou-app.html \
+            kurabeyou-app.html \
+            miru-hirogaru-app.html \
+            scratch-app.html \
+            tyushi.html \
+            assets/js/kurabeyou-record-detail.js
+          do
+            if [ -f "source/$f" ]; then
+              cp "source/$f" "dist/$f"
+              TOPPAGE_LIST_FILES="$TOPPAGE_LIST_FILES,\"$f\""
+            fi
+          done
+          echo "TOPPAGE_LIST_FILES=$TOPPAGE_LIST_FILES" >> "$GITHUB_ENV"
+
       - name: Generate preview-manifest.json (Preview-only, not part of source)
         env:
           SOURCE_REF: ${{ inputs.source_ref }}
@@ -723,7 +823,7 @@ jobs:
               "dotchiga-ii-app.html",
               "app-register.html",
               "kimochi-board.html",
-              "gaze-keyboard.html"$CASHLESS_FILES
+              "gaze-keyboard.html"$CASHLESS_FILES$TOPPAGE_LIST_FILES
             ]
           }
           JSON
