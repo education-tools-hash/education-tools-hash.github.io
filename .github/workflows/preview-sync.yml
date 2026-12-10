@@ -702,6 +702,31 @@ jobs:
           done
           echo "TOPPAGE_LIST_FILES=$TOPPAGE_LIST_FILES" >> "$GITHUB_ENV"
 
+          # DONOMANA-MIRU-HIROGARU-TOY-IMAGES-PREVIEW-ALLOWLIST-1: みるとひろがる本体
+          # (miru-hirogaru-app.html、上のTOPPAGE_LIST_FILESで許可済み)が読み込むおもちゃ画像12本
+          # (6種 × ready/active)が未許可で、同期してもPreview上で画像が404になるため追加する。
+          # ワイルドカード・ディレクトリ一括コピーは使わず1本ずつ明示する。
+          # 後方互換性: この12本を持たない過去のsource_ref(本番mainを含む)でもPreview Syncが
+          # 失敗しないよう、存在する場合のみコピーし、manifestのsyncedFilesにも登録しない。
+          MIRU_HIROGARU_FILES=""
+          if [ -f source/assets/miru-hirogaru/bear-ready.png ]; then
+            mkdir -p dist/assets/miru-hirogaru
+            cp source/assets/miru-hirogaru/bear-ready.png dist/assets/miru-hirogaru/
+            cp source/assets/miru-hirogaru/bear-active.png dist/assets/miru-hirogaru/
+            cp source/assets/miru-hirogaru/bell-ready.png dist/assets/miru-hirogaru/
+            cp source/assets/miru-hirogaru/bell-active.png dist/assets/miru-hirogaru/
+            cp source/assets/miru-hirogaru/drum-ready.png dist/assets/miru-hirogaru/
+            cp source/assets/miru-hirogaru/drum-active.png dist/assets/miru-hirogaru/
+            cp source/assets/miru-hirogaru/jackbox-ready.png dist/assets/miru-hirogaru/
+            cp source/assets/miru-hirogaru/jackbox-active.png dist/assets/miru-hirogaru/
+            cp source/assets/miru-hirogaru/piano-ready.png dist/assets/miru-hirogaru/
+            cp source/assets/miru-hirogaru/piano-active.png dist/assets/miru-hirogaru/
+            cp source/assets/miru-hirogaru/train-ready.png dist/assets/miru-hirogaru/
+            cp source/assets/miru-hirogaru/train-active.png dist/assets/miru-hirogaru/
+            MIRU_HIROGARU_FILES=",\"assets/miru-hirogaru/bear-ready.png\",\"assets/miru-hirogaru/bear-active.png\",\"assets/miru-hirogaru/bell-ready.png\",\"assets/miru-hirogaru/bell-active.png\",\"assets/miru-hirogaru/drum-ready.png\",\"assets/miru-hirogaru/drum-active.png\",\"assets/miru-hirogaru/jackbox-ready.png\",\"assets/miru-hirogaru/jackbox-active.png\",\"assets/miru-hirogaru/piano-ready.png\",\"assets/miru-hirogaru/piano-active.png\",\"assets/miru-hirogaru/train-ready.png\",\"assets/miru-hirogaru/train-active.png\""
+          fi
+          echo "MIRU_HIROGARU_FILES=$MIRU_HIROGARU_FILES" >> "$GITHUB_ENV"
+
       - name: Generate preview-manifest.json (Preview-only, not part of source)
         env:
           SOURCE_REF: ${{ inputs.source_ref }}
@@ -823,7 +848,7 @@ jobs:
               "dotchiga-ii-app.html",
               "app-register.html",
               "kimochi-board.html",
-              "gaze-keyboard.html"$CASHLESS_FILES$TOPPAGE_LIST_FILES
+              "gaze-keyboard.html"$CASHLESS_FILES$TOPPAGE_LIST_FILES$MIRU_HIROGARU_FILES
             ]
           }
           JSON
