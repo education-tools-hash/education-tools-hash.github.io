@@ -727,6 +727,23 @@ jobs:
           fi
           echo "MIRU_HIROGARU_FILES=$MIRU_HIROGARU_FILES" >> "$GITHUB_ENV"
 
+          # DONOMANA-LEARNING-RECORD-PROCESS-PHASE-A-PREVIEW-ALLOWLIST-1: すうじ まなぼう！・マッチング・
+          # はんばいかい レジの過程記録(本番repoの checkpoint 1e5fb12178a744f8c6bfc9f8f91ff02697db3a77)の
+          # User Review 用。3教材本体(suji-manabou.html / matching-app.html / register-app.html)と
+          # learning-records.html、record-dashboard-foundation.js / record-dashboard-ui.js は許可済みで、
+          # 足りないのは本体と共通「学習のきろく」が <script src> で読み込む共有モジュール3本だけ。
+          # 欠けるとPreviewでだけ過程行・CSVの過程列が出ない。ワイルドカードは使わず1本ずつ明示する。
+          # 後方互換性: この3本を持たない過去のsource_ref(本番mainを含む)でもPreview Syncが失敗しない
+          # よう、存在する場合のみコピーし、manifestのsyncedFilesにも登録しない。
+          PROCESS_PHASE_A_FILES=""
+          if [ -f source/assets/js/suji-record-detail.js ] && [ -f source/assets/js/matching-record-detail.js ] && [ -f source/assets/js/register-record-detail.js ]; then
+            cp source/assets/js/suji-record-detail.js     dist/assets/js/
+            cp source/assets/js/matching-record-detail.js dist/assets/js/
+            cp source/assets/js/register-record-detail.js dist/assets/js/
+            PROCESS_PHASE_A_FILES=",\"assets/js/suji-record-detail.js\",\"assets/js/matching-record-detail.js\",\"assets/js/register-record-detail.js\""
+          fi
+          echo "PROCESS_PHASE_A_FILES=$PROCESS_PHASE_A_FILES" >> "$GITHUB_ENV"
+
       - name: Generate preview-manifest.json (Preview-only, not part of source)
         env:
           SOURCE_REF: ${{ inputs.source_ref }}
@@ -848,7 +865,7 @@ jobs:
               "dotchiga-ii-app.html",
               "app-register.html",
               "kimochi-board.html",
-              "gaze-keyboard.html"$CASHLESS_FILES$TOPPAGE_LIST_FILES$MIRU_HIROGARU_FILES
+              "gaze-keyboard.html"$CASHLESS_FILES$TOPPAGE_LIST_FILES$MIRU_HIROGARU_FILES$PROCESS_PHASE_A_FILES
             ]
           }
           JSON
