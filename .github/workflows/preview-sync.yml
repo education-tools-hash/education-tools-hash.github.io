@@ -749,8 +749,7 @@ jobs:
           # janken-app.html / bosai-app.html / learning-records.html / record-dashboard-foundation.js /
           # record-dashboard-ui.js は許可済み。足りないのは mitsukete-touch-app.html 本体と、本体と共通
           # 「学習のきろく」が <script src> で読む共有モジュール3本。ワイルドカードは使わず1本ずつ明示する。
-          # 注意: mitsukete-touch-app.html は assets/mitsukete-touch/*.png(文字の画像)も読むが、本指示の
-          # 対象外のためコピーしない(Previewでは「みつけた」時の文字画像が表示されない。過程行・CSVの確認には影響しない)。
+          # 注意: mitsukete-touch-app.html が読む assets/mitsukete-touch/*.png(6枚)は、下のMITSUKETE-IMAGESブロックで別途コピーする。
           # 後方互換性: これらを持たない過去のsource_ref(本番mainを含む)でも失敗しないよう、存在する場合のみ
           # コピーし、manifestのsyncedFilesにも登録しない。
           PROCESS_PHASE_B_FILES=""
@@ -762,6 +761,23 @@ jobs:
             PROCESS_PHASE_B_FILES=",\"mitsukete-touch-app.html\",\"assets/js/janken-record-detail.js\",\"assets/js/bosai-record-detail.js\",\"assets/js/mitsukete-record-detail.js\""
           fi
           echo "PROCESS_PHASE_B_FILES=$PROCESS_PHASE_B_FILES" >> "$GITHUB_ENV"
+
+          # DONOMANA-LEARNING-RECORD-PROCESS-PHASE-B-MITSUKETE-IMAGES-PREVIEW-ALLOWLIST-1: みーつけた(mitsukete-touch-app.html)が
+          # 対象の絵として読む画像6枚(rabbit/cat/dog/chick/bear/star)。上のPhase B許可リストでは対象外だったため、
+          # Previewで壊れた画像表示になっていた。ワイルドカードは使わず1枚ずつ明示する。
+          # 後方互換性: 6枚が揃わない過去のsource_ref(本番mainを含む)でも失敗しないよう、揃う場合のみコピー・manifest登録する。
+          PROCESS_PHASE_B_IMAGES=""
+          if [ -f source/assets/mitsukete-touch/bear.png ] && [ -f source/assets/mitsukete-touch/cat.png ] && [ -f source/assets/mitsukete-touch/chick.png ] && [ -f source/assets/mitsukete-touch/dog.png ] && [ -f source/assets/mitsukete-touch/rabbit.png ] && [ -f source/assets/mitsukete-touch/star.png ]; then
+            mkdir -p dist/assets/mitsukete-touch
+            cp source/assets/mitsukete-touch/bear.png dist/assets/mitsukete-touch/
+            cp source/assets/mitsukete-touch/cat.png dist/assets/mitsukete-touch/
+            cp source/assets/mitsukete-touch/chick.png dist/assets/mitsukete-touch/
+            cp source/assets/mitsukete-touch/dog.png dist/assets/mitsukete-touch/
+            cp source/assets/mitsukete-touch/rabbit.png dist/assets/mitsukete-touch/
+            cp source/assets/mitsukete-touch/star.png dist/assets/mitsukete-touch/
+            PROCESS_PHASE_B_IMAGES=",\"assets/mitsukete-touch/bear.png\",\"assets/mitsukete-touch/cat.png\",\"assets/mitsukete-touch/chick.png\",\"assets/mitsukete-touch/dog.png\",\"assets/mitsukete-touch/rabbit.png\",\"assets/mitsukete-touch/star.png\""
+          fi
+          echo "PROCESS_PHASE_B_IMAGES=$PROCESS_PHASE_B_IMAGES" >> "$GITHUB_ENV"
 
       - name: Generate preview-manifest.json (Preview-only, not part of source)
         env:
@@ -884,7 +900,7 @@ jobs:
               "dotchiga-ii-app.html",
               "app-register.html",
               "kimochi-board.html",
-              "gaze-keyboard.html"$CASHLESS_FILES$TOPPAGE_LIST_FILES$MIRU_HIROGARU_FILES$PROCESS_PHASE_A_FILES$PROCESS_PHASE_B_FILES
+              "gaze-keyboard.html"$CASHLESS_FILES$TOPPAGE_LIST_FILES$MIRU_HIROGARU_FILES$PROCESS_PHASE_A_FILES$PROCESS_PHASE_B_FILES$PROCESS_PHASE_B_IMAGES
             ]
           }
           JSON
