@@ -779,6 +779,24 @@ jobs:
           fi
           echo "PROCESS_PHASE_B_IMAGES=$PROCESS_PHASE_B_IMAGES" >> "$GITHUB_ENV"
 
+          # DONOMANA-LEARNING-RECORD-PROCESS-PHASE-C-PREVIEW-ALLOWLIST-1: じこくひょう・すごろく・カップゲームの過程記録
+          # (本番repoの checkpoint 054ec1f4e989db36da73b575b8c58b5240a8df16)の User Review 用。
+          # timetable-app.html / sugoroku-app.html / cup_game.html / learning-records.html /
+          # record-dashboard-foundation.js / record-dashboard-ui.js は許可済み。足りないのは、3教材と共通
+          # 「学習のきろく」が <script src> で読む共有モジュール4本。ワイルドカードは使わず1本ずつ明示する。
+          # 3教材が読む相対依存はこの4本以外に無い(画像・音声なし。favicon類は許可済み)。
+          # 後方互換性: 4本が揃わない過去のsource_ref(本番mainを含む)でも失敗しないよう、揃う場合のみ
+          # コピーし、manifestのsyncedFilesにも登録しない。
+          PROCESS_PHASE_C_FILES=""
+          if [ -f source/assets/js/timetable-record-detail.js ] && [ -f source/assets/js/sugoroku-record-detail.js ] && [ -f source/assets/js/cup-game-record-detail.js ] && [ -f source/assets/js/process-record-viewer.js ]; then
+            cp source/assets/js/timetable-record-detail.js dist/assets/js/
+            cp source/assets/js/sugoroku-record-detail.js  dist/assets/js/
+            cp source/assets/js/cup-game-record-detail.js  dist/assets/js/
+            cp source/assets/js/process-record-viewer.js   dist/assets/js/
+            PROCESS_PHASE_C_FILES=",\"assets/js/timetable-record-detail.js\",\"assets/js/sugoroku-record-detail.js\",\"assets/js/cup-game-record-detail.js\",\"assets/js/process-record-viewer.js\""
+          fi
+          echo "PROCESS_PHASE_C_FILES=$PROCESS_PHASE_C_FILES" >> "$GITHUB_ENV"
+
       - name: Generate preview-manifest.json (Preview-only, not part of source)
         env:
           SOURCE_REF: ${{ inputs.source_ref }}
@@ -900,7 +918,7 @@ jobs:
               "dotchiga-ii-app.html",
               "app-register.html",
               "kimochi-board.html",
-              "gaze-keyboard.html"$CASHLESS_FILES$TOPPAGE_LIST_FILES$MIRU_HIROGARU_FILES$PROCESS_PHASE_A_FILES$PROCESS_PHASE_B_FILES$PROCESS_PHASE_B_IMAGES
+              "gaze-keyboard.html"$CASHLESS_FILES$TOPPAGE_LIST_FILES$MIRU_HIROGARU_FILES$PROCESS_PHASE_A_FILES$PROCESS_PHASE_B_FILES$PROCESS_PHASE_B_IMAGES$PROCESS_PHASE_C_FILES
             ]
           }
           JSON
