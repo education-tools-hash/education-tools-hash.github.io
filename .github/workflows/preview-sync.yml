@@ -797,6 +797,52 @@ jobs:
           fi
           echo "PROCESS_PHASE_C_FILES=$PROCESS_PHASE_C_FILES" >> "$GITHUB_ENV"
 
+          # DONOMANA-LEARNING-RECORD-PROCESS-PHASE-D-PREVIEW-ALLOWLIST-1: 参加過程の表示7教材(じゅんばんにみよう・どっちがいい？・みるとひろがる・
+          # さわってひろがる・さかなつり・りんごポットン・もぐらたたき)の過程記録(本番repoの checkpoint 6faf5981debeef2a872e40260d1708dc86189e97)の
+          # User Review 用。7教材のHTML・learning-records.html・record-dashboard-foundation.js・record-dashboard-ui.js・
+          # sawatte/sakana の既存モジュール・process-record-viewer.js(Phase C)は許可済み。足りないのは、7教材と共通「学習のきろく」が
+          # <script src> で読む共有モジュール5本と、どっちがいい？・じゅんばんにみよう が読む画像20枚。ワイルドカードは使わず1本・1枚ずつ明示する。
+          # 後方互換性: 揃わない過去のsource_ref(本番mainを含む)でも失敗しないよう、揃う場合のみコピーし、manifestのsyncedFilesにも登録しない。
+          PROCESS_PHASE_D_FILES=""
+          if [ -f source/assets/js/junban-record-detail.js ] && [ -f source/assets/js/dotchiga-ii-record-detail.js ] && [ -f source/assets/js/miru-hirogaru-record-detail.js ] && [ -f source/assets/js/ringo-potton-record-detail.js ] && [ -f source/assets/js/mogura-tataki-record-detail.js ]; then
+            cp source/assets/js/junban-record-detail.js                dist/assets/js/
+            cp source/assets/js/dotchiga-ii-record-detail.js           dist/assets/js/
+            cp source/assets/js/miru-hirogaru-record-detail.js         dist/assets/js/
+            cp source/assets/js/ringo-potton-record-detail.js          dist/assets/js/
+            cp source/assets/js/mogura-tataki-record-detail.js         dist/assets/js/
+            PROCESS_PHASE_D_FILES=",\"assets/js/junban-record-detail.js\",\"assets/js/dotchiga-ii-record-detail.js\",\"assets/js/miru-hirogaru-record-detail.js\",\"assets/js/ringo-potton-record-detail.js\",\"assets/js/mogura-tataki-record-detail.js\""
+          fi
+          echo "PROCESS_PHASE_D_FILES=$PROCESS_PHASE_D_FILES" >> "$GITHUB_ENV"
+
+          PROCESS_PHASE_D_IMAGES=""
+          if [ -f source/assets/dotchiga-ii/apple.png ] && [ -f source/assets/dotchiga-ii/banana.png ] && [ -f source/assets/dotchiga-ii/cat.png ] && [ -f source/assets/dotchiga-ii/dog.png ] && [ -f source/assets/junban-miyou/passengers/bear.png ] && [ -f source/assets/junban-miyou/passengers/bear-active.png ] && [ -f source/assets/junban-miyou/passengers/cat.png ] && [ -f source/assets/junban-miyou/passengers/cat-active.png ] && [ -f source/assets/junban-miyou/passengers/chick.png ] && [ -f source/assets/junban-miyou/passengers/chick-active.png ] && [ -f source/assets/junban-miyou/passengers/dog.png ] && [ -f source/assets/junban-miyou/passengers/dog-active.png ] && [ -f source/assets/junban-miyou/passengers/rabbit.png ] && [ -f source/assets/junban-miyou/passengers/rabbit-active.png ] && [ -f source/assets/junban-miyou/train/locomotive.png ] && [ -f source/assets/junban-miyou/train/carriage-blue.png ] && [ -f source/assets/junban-miyou/train/carriage-green.png ] && [ -f source/assets/junban-miyou/train/carriage-orange.png ] && [ -f source/assets/junban-miyou/train/carriage-pink.png ] && [ -f source/assets/junban-miyou/train/carriage-purple.png ]; then
+            mkdir -p dist/assets/dotchiga-ii
+            mkdir -p dist/assets/junban-miyou/passengers
+            mkdir -p dist/assets/junban-miyou/train
+            cp source/assets/dotchiga-ii/apple.png dist/assets/dotchiga-ii/
+            cp source/assets/dotchiga-ii/banana.png dist/assets/dotchiga-ii/
+            cp source/assets/dotchiga-ii/cat.png dist/assets/dotchiga-ii/
+            cp source/assets/dotchiga-ii/dog.png dist/assets/dotchiga-ii/
+            cp source/assets/junban-miyou/passengers/bear.png dist/assets/junban-miyou/passengers/
+            cp source/assets/junban-miyou/passengers/bear-active.png dist/assets/junban-miyou/passengers/
+            cp source/assets/junban-miyou/passengers/cat.png dist/assets/junban-miyou/passengers/
+            cp source/assets/junban-miyou/passengers/cat-active.png dist/assets/junban-miyou/passengers/
+            cp source/assets/junban-miyou/passengers/chick.png dist/assets/junban-miyou/passengers/
+            cp source/assets/junban-miyou/passengers/chick-active.png dist/assets/junban-miyou/passengers/
+            cp source/assets/junban-miyou/passengers/dog.png dist/assets/junban-miyou/passengers/
+            cp source/assets/junban-miyou/passengers/dog-active.png dist/assets/junban-miyou/passengers/
+            cp source/assets/junban-miyou/passengers/rabbit.png dist/assets/junban-miyou/passengers/
+            cp source/assets/junban-miyou/passengers/rabbit-active.png dist/assets/junban-miyou/passengers/
+            cp source/assets/junban-miyou/train/locomotive.png dist/assets/junban-miyou/train/
+            cp source/assets/junban-miyou/train/carriage-blue.png dist/assets/junban-miyou/train/
+            cp source/assets/junban-miyou/train/carriage-green.png dist/assets/junban-miyou/train/
+            cp source/assets/junban-miyou/train/carriage-orange.png dist/assets/junban-miyou/train/
+            cp source/assets/junban-miyou/train/carriage-pink.png dist/assets/junban-miyou/train/
+            cp source/assets/junban-miyou/train/carriage-purple.png dist/assets/junban-miyou/train/
+            PROCESS_PHASE_D_IMAGES=",\"assets/dotchiga-ii/apple.png\",\"assets/dotchiga-ii/banana.png\",\"assets/dotchiga-ii/cat.png\",\"assets/dotchiga-ii/dog.png\",\"assets/junban-miyou/passengers/bear.png\",\"assets/junban-miyou/passengers/bear-active.png\",\"assets/junban-miyou/passengers/cat.png\",\"assets/junban-miyou/passengers/cat-active.png\",\"assets/junban-miyou/passengers/chick.png\",\"assets/junban-miyou/passengers/chick-active.png\",\"assets/junban-miyou/passengers/dog.png\",\"assets/junban-miyou/passengers/dog-active.png\",\"assets/junban-miyou/passengers/rabbit.png\",\"assets/junban-miyou/passengers/rabbit-active.png\",\"assets/junban-miyou/train/locomotive.png\",\"assets/junban-miyou/train/carriage-blue.png\",\"assets/junban-miyou/train/carriage-green.png\",\"assets/junban-miyou/train/carriage-orange.png\",\"assets/junban-miyou/train/carriage-pink.png\",\"assets/junban-miyou/train/carriage-purple.png\""
+          fi
+          echo "PROCESS_PHASE_D_IMAGES=$PROCESS_PHASE_D_IMAGES" >> "$GITHUB_ENV"
+
       - name: Generate preview-manifest.json (Preview-only, not part of source)
         env:
           SOURCE_REF: ${{ inputs.source_ref }}
@@ -918,7 +964,7 @@ jobs:
               "dotchiga-ii-app.html",
               "app-register.html",
               "kimochi-board.html",
-              "gaze-keyboard.html"$CASHLESS_FILES$TOPPAGE_LIST_FILES$MIRU_HIROGARU_FILES$PROCESS_PHASE_A_FILES$PROCESS_PHASE_B_FILES$PROCESS_PHASE_B_IMAGES$PROCESS_PHASE_C_FILES
+              "gaze-keyboard.html"$CASHLESS_FILES$TOPPAGE_LIST_FILES$MIRU_HIROGARU_FILES$PROCESS_PHASE_A_FILES$PROCESS_PHASE_B_FILES$PROCESS_PHASE_B_IMAGES$PROCESS_PHASE_C_FILES$PROCESS_PHASE_D_FILES$PROCESS_PHASE_D_IMAGES
             ]
           }
           JSON
