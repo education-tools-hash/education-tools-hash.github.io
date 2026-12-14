@@ -843,6 +843,17 @@ jobs:
           fi
           echo "PROCESS_PHASE_D_IMAGES=$PROCESS_PHASE_D_IMAGES" >> "$GITHUB_ENV"
 
+          # DONOMANA-LEARNING-RECORD-PROCESS-PHASE-E-PREVIEW-ALLOWLIST-1: 過程記録 Phase E(おかねのおべんきょう・キャッシュレス)の
+          # User Review 用。cashless-app.html・learning-records.html・okane-app.html・okane-record-detail.js・record-dashboard-foundation.js は許可済み。
+          # 足りないのは、キャッシュレスと共通「学習のきろく」が <script src> で読む新設の共有モジュール1本のみ(ワイルドカードは使わない)。
+          # 後方互換性: 揃わない過去のsource_ref(本番mainを含む)でも失敗しないよう、揃う場合のみコピーし、manifestのsyncedFilesにも登録しない。
+          PROCESS_PHASE_E_FILES=""
+          if [ -f source/assets/js/cashless-record-detail.js ]; then
+            cp source/assets/js/cashless-record-detail.js dist/assets/js/
+            PROCESS_PHASE_E_FILES=",\"assets/js/cashless-record-detail.js\""
+          fi
+          echo "PROCESS_PHASE_E_FILES=$PROCESS_PHASE_E_FILES" >> "$GITHUB_ENV"
+
       - name: Generate preview-manifest.json (Preview-only, not part of source)
         env:
           SOURCE_REF: ${{ inputs.source_ref }}
@@ -964,7 +975,7 @@ jobs:
               "dotchiga-ii-app.html",
               "app-register.html",
               "kimochi-board.html",
-              "gaze-keyboard.html"$CASHLESS_FILES$TOPPAGE_LIST_FILES$MIRU_HIROGARU_FILES$PROCESS_PHASE_A_FILES$PROCESS_PHASE_B_FILES$PROCESS_PHASE_B_IMAGES$PROCESS_PHASE_C_FILES$PROCESS_PHASE_D_FILES$PROCESS_PHASE_D_IMAGES
+              "gaze-keyboard.html"$CASHLESS_FILES$TOPPAGE_LIST_FILES$MIRU_HIROGARU_FILES$PROCESS_PHASE_A_FILES$PROCESS_PHASE_B_FILES$PROCESS_PHASE_B_IMAGES$PROCESS_PHASE_C_FILES$PROCESS_PHASE_D_FILES$PROCESS_PHASE_D_IMAGES$PROCESS_PHASE_E_FILES
             ]
           }
           JSON
